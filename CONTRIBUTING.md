@@ -3,7 +3,7 @@ Thank you for your interest in contributing to this project. Contributors must h
 
 Practical experience matters because this project serves Stata users. Contributions should reflect an understanding of the relevant workflow and provide enough evidence for maintainers to evaluate them. AI-assisted work is welcome when a person has reviewed and verified it; unverified, bulk-generated submissions are not. Never include license keys or other private information as proof of Stata use.
 
-For security reports, follow [SECURITY.md](SECURITY.md). Our position on security reports and network transports is explained in [Security reports and responsible review](docs/security-reporting-position.md).
+Security reports have additional requirements, including personal experience with this project and the ability to set up a reproduction environment without AI assistance. Follow [SECURITY.md](SECURITY.md); our position is explained in [Security reports and responsible review](SECURITY_REPORtING_POSITION.md).
 
 ## Branch Protection Policy
 
