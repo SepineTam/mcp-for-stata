@@ -8,6 +8,7 @@ assignees: ''
 
 ## 自查步骤
 <!-- 在提交 issue 前，请先完成以下检查 -->
+- [ ] 我曾经使用过 Stata，符合 CONTRIBUTING.md 中的贡献要求
 - [ ] 我已确认使用的是最新版本的 stata-mcp（如不是，请先更新）
 - [ ] 我已运行 `uvx stata-mcp doctor` 检查环境，如有异常会在下面附上输出
 - [ ] 我已先尝试让 AI（Claude / ChatGPT 等）帮助分析和解决问题
