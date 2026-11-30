@@ -1,5 +1,9 @@
 # CONTRIBUTING
-Thank you for your interest in contributing to this project! We welcome contributions from everyone. Please follow the guidelines below to ensure a smooth process.
+Thank you for your interest in contributing to this project. Contributors must have used Stata at some point, whether or not they currently use it or have a license. This requirement applies to all contributions, including issues, documentation, code, and security reports. Please confirm this when submitting a contribution; maintainers may close submissions that do not meet this requirement.
+
+Practical experience matters because this project serves Stata users. Contributions should reflect an understanding of the relevant workflow and provide enough evidence for maintainers to evaluate them. AI-assisted work is welcome when a person has reviewed and verified it; unverified, bulk-generated submissions are not. Never include license keys or other private information as proof of Stata use.
+
+For security reports, follow [SECURITY.md](SECURITY.md). Our position on security reports and network transports is explained in [Security reports and responsible review](docs/security-reporting-position.md).
 
 ## Branch Protection Policy
 

@@ -8,6 +8,7 @@ assignees: ''
 
 ## Self-Check
 <!-- Please complete the following checks before submitting -->
+- [ ] I have used Stata at some point and meet the contribution requirements in CONTRIBUTING.md
 - [ ] I have confirmed I am using the latest version of stata-mcp (if not, please update first)
 - [ ] I have run `uvx stata-mcp doctor` to check the environment and will paste the output below if there is any abnormality
 - [ ] I have tried to get AI (Claude / ChatGPT / etc.) to help analyze and resolve the issue
