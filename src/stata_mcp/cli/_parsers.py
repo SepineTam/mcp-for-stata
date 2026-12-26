@@ -368,6 +368,10 @@ def add_install_parser(subparsers: argparse._SubParsersAction) -> argparse.Argum
     install_parser = subparsers.add_parser("install", help="Install Stata-MCP to MCP clients")
     add_config_argument(install_parser, default=argparse.SUPPRESS)
     install_parser.add_argument(
+        "--dry-run", action="store_true",
+        help="Preview install destinations without writing files, running clients, or fetching add-ons",
+    )
+    install_parser.add_argument(
         "-c",
         "--client",
         choices=["claude", "cc", "claude-code", "gemini", "cursor", "cline", "codex",

@@ -233,14 +233,38 @@ def handle_config(args: Namespace) -> int:
 
 def handle_install(args: Namespace) -> int:
     """Handle the install subcommand."""
-    from ..utils.installer import Installer, colored_stdout
+    from ..utils.installer import Installer
     from ..utils.installer.addons import AddonInstaller
 
-    installer = Installer(sys_os=sys.platform)
+    dry_run = getattr(args, "dry_run", False)
+    if dry_run:
+        from ..utils.installer.preview import InstallPreview
+
+        installer = InstallPreview(sys_os=sys.platform)
+        print("[DRY-RUN] Preview only; no files or client settings will be changed.")
+    else:
+        installer = Installer(sys_os=sys.platform)
     installer.addons = AddonInstaller(
         installer, addon=getattr(args, "addon", True), extra=getattr(args, "extra", False),
         ref=getattr(args, "addon_ref", "master"),
     )
+
+    if dry_run:
+        try:
+            return _dispatch_install(args, installer, preview=True)
+        except (ValueError, OSError) as exc:
+            print(f"[ERROR]\t{exc}", file=sys.stderr)
+            return 1
+    return _dispatch_install(args, installer)
+
+
+def _dispatch_install(args: Namespace, installer, *, preview: bool = False) -> int:
+    """Select the same client, path and optional bundles for preview and apply."""
+    from ..utils.installer import colored_stdout
+
+    def done(target):
+        if not preview:
+            print(f"[DONE]\tStata-MCP has been installed to {target}.")
 
     client = args.client
     json_file = args.json_file
@@ -282,22 +306,22 @@ def handle_install(args: Namespace) -> int:
                 )
             installer.install(client)
             if client != "pi":
-                print(f"[DONE]\tStata-MCP has been installed to {client}.")
+                done(client)
         return 0
 
     # 5. -c CLIENT (generic-JSON clients)
     if client:
         logging.info("CLI installing MCP config for client %s", client)
         if json_file:
-            key = _parse_json_index(json_index) if json_index else Installer.CLIENT_DEFAULT_KEY[client]
+            key = _parse_json_index(json_index) if json_index else installer.CLIENT_DEFAULT_KEY[client]
             with colored_stdout():
                 installer.install_to_json_config(json_file, key=key, exit_if_exists=False)
                 installer.install_addons(client, json_file, key)
-                print(f"[DONE]\tStata-MCP has been installed to {json_file}.")
+                done(json_file)
             return 0
         with colored_stdout():
             installer.install(client)
-            print(f"[DONE]\tStata-MCP has been installed to {client}.")
+            done(client)
         return 0
 
     # 6. only --json-file (no -c)
@@ -306,7 +330,7 @@ def handle_install(args: Namespace) -> int:
     with colored_stdout():
         installer.install_to_json_config(json_file, key=key, exit_if_exists=False)
         installer.install_addons(None, json_file, key)
-        print(f"[DONE]\tStata-MCP has been installed to {json_file}.")
+        done(json_file)
     return 0
 
 
