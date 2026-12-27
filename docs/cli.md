@@ -270,7 +270,12 @@ stata-mcp install --json-file /path/to/config.json
 
 # Install into a nested key inside a custom JSON config file
 stata-mcp install --json-file /path/to/config.json --json-index mcp.servers
+
+# Preview first, then remove --dry-run to apply
+stata-mcp install -c codex --dry-run
 ```
+
+A preview lists the destination file, key and action (create, update or skip) for the base server without changing anything. If a native client CLI is present, its command and fallback are shown, not executed. Remote add-on/extra contents are not fetched or verified; use the same flags without `--dry-run` to apply.
 
 **Supported Clients:**
 
@@ -325,6 +330,7 @@ stata-mcp install --json-file /path/to/config.json --json-index mcp.servers
 |--------|-------|-------------|
 | `--client` | `-c` | Target client. Omitting both `-c` and `--json-file` is equivalent to `--all` |
 | `--all` | `-a` | Install to all supported clients |
+| `--dry-run` | | Preview the selected installation without writing files, invoking native tools or fetching bundles |
 | `--json-file` | | Custom target client config file path |
 | `--json-index` | | Dot-separated nested key path (e.g. `mcp.servers`); only valid together with `--json-file` |
 | `--with-addon` / `--no-addon` | | Install/skip supported components from GitHub `plugins/stata-toolbox` (default: on) |

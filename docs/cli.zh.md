@@ -264,7 +264,12 @@ stata-mcp install --json-file /path/to/config.json
 
 # 安装到自定义 JSON 配置文件的嵌套键路径
 stata-mcp install --json-file /path/to/config.json --json-index mcp.servers
+
+# 先预览，确认后删掉 --dry-run 再执行
+stata-mcp install -c codex --dry-run
 ```
+
+预览会列出基础服务的目标文件、配置键，以及创建、更新或跳过的操作，不会写入任何文件。如果检测到原生客户端命令，只显示拟执行的命令及备用配置路径，不会执行。远程 addon/extra 的内容不会被下载或验证。确认后，保留其他参数，去掉 `--dry-run` 即可真正安装。
 
 **支持的客户端：**
 
@@ -319,6 +324,7 @@ stata-mcp install --json-file /path/to/config.json --json-index mcp.servers
 |--------|-------|-------------|
 | `--client` | `-c` | 目标客户端；若同时省略 `-c` 和 `--json-file`，等价于 `--all` |
 | `--all` | `-a` | 安装到所有支持的客户端 |
+| `--dry-run` | | 仅预览选定的安装操作；不写文件、不运行客户端命令、不下载组件 |
 | `--json-file` | | 自定义目标客户端配置文件路径 |
 | `--json-index` | | dot-notation 的嵌套键路径（如 `mcp.servers`），仅在与 `--json-file` 一起使用时有效 |
 | `--with-addon` / `--no-addon` | | 安装/跳过 GitHub `plugins/stata-toolbox` 中支持的组件，默认开启 |
